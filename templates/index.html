@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Task App</title>
+</head>
+<body>
+    <h1>My Tasks (To Do)</h1>
+
+    <form action="/add" method="POST">
+        <input type="text" name="task" placeholder="Enter task">
+        <button type="submit">Add</button>
+    </form>
+
+    <ul>
+    {% for task in tasks %}
+        <li>
+            {{ task.content }}
+            <a href="/delete/{{ task.id }}">Delete</a>
+            <a href="/edit/{{ task.id }}">Edit</a>
+        </li>
+    {% endfor %}
+</ul>
+</body>
+</html>
